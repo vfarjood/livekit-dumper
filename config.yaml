@@ -1,0 +1,61 @@
+# livekit-dumper config:
+http:
+  address: "0.0.0.0"
+  port: 8090
+
+# for local development
+livekit:
+  enable: true
+  host: "http://localhost:7880"
+  api_key: "devkey"
+  api_secret: "secret"
+  identity: "livekit-dumper"
+
+# Room configuration
+room:
+  track_subscription_timeout:
+    2000
+    # Duration (in milliseconds) to wait for a subscriber PeerConnection when subscribing to a track.
+    # Ensures the application doesn't hang if the PeerConnection is unavailable.
+  inactive_room_disconnect_delay:
+    1000
+    # Grace period (in milliseconds) before disconnecting a room with no active tracks.
+    # Allows time for new tracks to be subscribed, preventing premature disconnection.
+  room_disconnect_timeout:
+    2000
+    # Maximum duration (in milliseconds) to wait for the room disconnection operation to complete.
+    # If exceeded, a warning is logged, and disconnection proceeds to free resources.
+
+# Logging configuration
+logging:
+  mode: "development" # Options: development, production
+  level: "debug" # Options: debug, info, warn, error
+  format: "compact" # Options: "compact" or "verbose"
+
+# Output configuration
+output:
+  mode: "rtp" # Options: "rtp", "audio", "video"
+  path: "output" # Directory to save dump files
+  s3:
+    enable: false
+    access_key: "your-access-key"
+    secret_key: "your-secret-key"
+    bucket: "your-bucket"
+    region: "your-region"
+
+# Webhook configuration
+webhook:
+  enable: true
+  automatic_recording: true # If enabled, records all rooms based on webhook events
+
+# RabbitMQ configuration
+rabbitmq:
+  enable: false
+  host: "localhost"
+  port: 5672
+  username: "guest" # TODO: change to user
+  password: "guest" # TODO: change to pass
+  vhost: "livekit"
+  exchange: "recordingExchange"
+  queue_name: "livekit-dumper-recordings"
+  routing_key: "livekit-dumper-recordings-routingkey"
